@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
+/* =========================
+   HNR THEME (Dark) — TOKENS
+   Cambiás todo desde acá
+   ========================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base */
+  --bg: #0B0F0E;          /* fondo principal */
+  --bg-soft: #101615;     /* cards / secciones alternadas */
+  --border: rgba(255,255,255,0.10);
+
+  /* Text */
+  --text: rgba(255,255,255,0.92);
+  --text-soft: rgba(255,255,255,0.70);
+  --text-muted: rgba(255,255,255,0.55);
+
+  /* Brand accent (cambiá este y cambia todo) */
+  /* --accent: #4EDCA5;      /* mint fuerte */
+  --accent: #2FBF9B;   /* pino sutil (si querés) */
+
+  --accent-soft: rgba(78,220,165,0.14);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(78,220,165,0.10), transparent 45%),
+    radial-gradient(700px 400px at 90% 10%, rgba(78,220,165,0.06), transparent 45%),
+    var(--bg);
+  color: var(--text);
 }
